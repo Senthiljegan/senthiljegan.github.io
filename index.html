@@ -102,10 +102,25 @@
       font-size: 0.8rem;
     }
 
-    /* Hero */
+    /* Hero with Portrait */
     .hero {
-      padding: 4rem 0 3.25rem;
+      padding: 3.5rem 0;
       border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .avatar-wrap {
+        order: -1;
+        max-width: 180px;
+      }
     }
 
     .status-pill {
@@ -123,14 +138,14 @@
     }
 
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.35rem;
       line-height: 1.18;
       letter-spacing: -0.02em;
       margin-bottom: 0.75rem;
     }
 
     .subtitle {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 500;
       color: var(--accent);
       margin-bottom: 1rem;
@@ -138,9 +153,26 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 760px;
-      margin-bottom: 1.75rem;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      aspect-ratio: 3 / 4;
+      background: var(--surface);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
     }
 
     .hero-actions {
@@ -442,517 +474,4 @@
     }
 
     .close-btn {
-      position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-    }
-
-    .article-body h2 { margin-bottom: 1rem; }
-    .article-body h3 { margin: 1.4rem 0 0.5rem; font-size: 1.1rem; }
-    .article-body p { margin-bottom: 0.95rem; color: var(--muted); }
-    .article-body pre {
-      background: var(--code-bg);
-      color: var(--code-text);
-      padding: 1rem;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      margin: 1rem 0;
-      border: 1px solid var(--border);
-    }
-
-    footer {
-      padding: 2.5rem 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    footer a { color: var(--accent); text-decoration: none; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">senthil<span>.architect()</span></a>
-      <nav>
-        <a href="#articles">Tech Notes</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#stack">Tech Matrix</a>
-        <a href="#education">Credentials</a>
-        <button class="theme-btn" id="themeToggle">Dark Mode</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="status-pill">16+ Years Enterprise IT • Solutions Architect</div>
-      <h1>Senthiljegan Pandiarajan</h1>
-      <div class="subtitle">Enterprise Solutions Architecture • Distributed Microservices • Cloud & Applied AI/ML</div>
-      <p>
-        Solutions Architect based in Coraopolis, PA, specializing in end-to-end enterprise architecture,
-        high-throughput Java/Spring Boot microservices, event-driven messaging (Kafka, RabbitMQ), and
-        legacy-to-cloud modernization across Logistics, Automotive Telematics, Rail, and Retail domains.
-      </p>
-      <div class="hero-actions">
-        <a href="#articles" class="btn btn-primary">Read Technical Articles</a>
-        <a href="#projects" class="btn btn-secondary">Reference Projects</a>
-        <a href="https://github.com/Senthiljegan" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
-        <a href="mailto:senthil.ssnce@gmail.com" class="btn btn-secondary">senthil.ssnce@gmail.com</a>
-      </div>
-    </section>
-
-    <!-- Technical Articles Section -->
-    <section id="articles">
-      <div class="section-head">
-        <h2>Technical Notes & Architecture Deep Dives</h2>
-        <span class="section-sub">// Click any article to read</span>
-      </div>
-      <div class="filters" id="filterBar"></div>
-      <div class="post-grid" id="postList"></div>
-    </section>
-
-    <!-- Reference Architectures & Technical Projects -->
-    <section id="projects">
-      <div class="section-head">
-        <h2>Reference Architectures & Technical Projects</h2>
-        <span class="section-sub">Sanitized Enterprise Blueprints & Code</span>
-      </div>
-      <div class="project-grid" id="projectGrid"></div>
-    </section>
-
-    <!-- Enterprise Architecture & Engineering Experience -->
-    <section id="experience">
-      <div class="section-head">
-        <h2>Enterprise Architecture & Systems Experience</h2>
-        <span class="section-sub">2010 – Present</span>
-      </div>
-
-      <div class="timeline">
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Solutions Architect — Operational Staffing & Planning</div>
-              <div class="role-org">Federal Express Corporation (FedEx)</div>
-            </div>
-            <div class="role-date">Jun 2022 – Present</div>
-          </div>
-          <ul>
-            <li>Define end-to-end current-state and target-state architectures, NFRs, data contracts, and deployment topologies across mission-critical sorting facility workforce platforms (EDP, CRC, MyTime, MySchedule, ERMA).</li>
-            <li>Lead Production Readiness & Technical (PRT) sessions with business and engineering stakeholders to align cross-system integration contracts and scalability targets.</li>
-            <li>Architect and enforce TDD-driven RESTful microservices on Spring Boot, Ehcache, Spring Batch, and Pivotal Cloud Foundry (PCF) with automated Jenkins CI/CD and AppDynamics/Prometheus/Splunk observability.</li>
-          </ul>
-          <div class="stack-pills">
-            <span class="pill">Java 8+</span><span class="pill">Spring Boot</span><span class="pill">Microservices</span>
-            <span class="pill">Pivotal Cloud Foundry</span><span class="pill">Oracle DB</span><span class="pill">Ehcache</span>
-            <span class="pill">Prometheus</span><span class="pill">AppDynamics</span><span class="pill">Splunk</span>
-          </div>
-        </div>
-
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Full Stack Developer Advisor — ERMA & Workforce Sync</div>
-              <div class="role-org">Federal Express Corporation (FedEx)</div>
-            </div>
-            <div class="role-date">Mar 2021 – Jun 2023</div>
-          </div>
-          <ul>
-            <li>Engineered 10+ decoupled Spring Boot application interfaces synchronizing Kronos timekeeping and MyTime databases with external BlueYonder workforce planning engines.</li>
-            <li>Implemented contract, integration, and JMeter load testing suites alongside SonarQube quality gates and JVM metric profiling.</li>
-          </ul>
-          <div class="stack-pills">
-            <span class="pill">Spring Batch</span><span class="pill">Spring Data JPA</span><span class="pill">REST Assured</span>
-            <span class="pill">JMeter</span><span class="pill">SonarQube</span><span class="pill">AngularJS</span>
-          </div>
-        </div>
-
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Lead Technical Consultant — Connected Vehicle Subscription Platform (SSP)</div>
-              <div class="role-org">Perficient, Inc. (Client: Ford Motor Company)</div>
-            </div>
-            <div class="role-date">Jun 2018 – Feb 2021</div>
-          </div>
-          <ul>
-            <li>Architected backend microservices for connected-vehicle feature subscriptions, payment/refund lifecycles, and over-the-air electrical modem provisioning feeds.</li>
-            <li>Built resilient event-driven services using Spring Boot, Netflix OSS, RabbitMQ, Redis, and Concourse CI pipelines with Dynatrace telemetry.</li>
-          </ul>
-          <div class="stack-pills">
-            <span class="pill">Spring Boot 2</span><span class="pill">RabbitMQ</span><span class="pill">Redis</span>
-            <span class="pill">Netflix OSS</span><span class="pill">Azure SQL</span><span class="pill">Cassandra</span>
-            <span class="pill">MongoDB</span><span class="pill">Concourse CI</span><span class="pill">Dynatrace</span>
-          </div>
-        </div>
-
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Technology Analyst / Java & J2EE Developer</div>
-              <div class="role-org">Infosys Limited (Clients: BNSF Railways & Walmart)</div>
-            </div>
-            <div class="role-date">Jun 2010 – Jun 2018</div>
-          </div>
-          <ul>
-            <li><strong>BNSF Railways:</strong> Redesigned agricultural railcar planning and train-building workflows using Spring Boot, Apache Kafka, Microservices, AngularJS, and MongoDB; applied Adapter, Facade, and Business Delegate patterns.</li>
-            <li><strong>Walmart:</strong> Engineered high-volume payroll/compensation calculation engines and geospatial GPS asset-tracking applications integrating Google Maps APIs and DB2 stored procedures.</li>
-          </ul>
-          <div class="stack-pills">
-            <span class="pill">Apache Kafka</span><span class="pill">Spring MVC</span><span class="pill">Hibernate</span>
-            <span class="pill">IBM DB2</span><span class="pill">WebSphere</span><span class="pill">Control-M</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Matrix -->
-    <section id="stack">
-      <div class="section-head">
-        <h2>Technical Matrix</h2>
-        <span class="section-sub">Core Languages, Frameworks & Infrastructure</span>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h3>// Languages & Core Runtime</h3>
-          <div class="stack-pills">
-            <span class="pill">Java (JDK 7/8+)</span><span class="pill">SQL / PL-SQL</span><span class="pill">JavaScript / ES6</span>
-            <span class="pill">UNIX / Linux Shell</span><span class="pill">XML / XSD / JSON</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3>// Architecture & Frameworks</h3>
-          <div class="stack-pills">
-            <span class="pill">Spring Boot</span><span class="pill">Spring MVC / Batch</span><span class="pill">Spring Data JPA</span>
-            <span class="pill">Hibernate ORM</span><span class="pill">REST (JAX-RS)</span><span class="pill">SOAP (JAX-WS)</span>
-            <span class="pill">OOAD / UML / Sparx</span><span class="pill">GoF Design Patterns</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3>// Messaging, Caching & Data</h3>
-          <div class="stack-pills">
-            <span class="pill">Apache Kafka</span><span class="pill">RabbitMQ</span><span class="pill">Azure Service Bus</span>
-            <span class="pill">Redis</span><span class="pill">Ehcache</span><span class="pill">Oracle DB</span>
-            <span class="pill">IBM DB2</span><span class="pill">Azure SQL</span><span class="pill">MongoDB</span><span class="pill">Cassandra</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3>// Cloud, CI/CD & Observability</h3>
-          <div class="stack-pills">
-            <span class="pill">Pivotal Cloud Foundry</span><span class="pill">Microsoft Azure</span><span class="pill">Jenkins</span>
-            <span class="pill">Concourse CI</span><span class="pill">Gradle / Maven</span><span class="pill">AppDynamics</span>
-            <span class="pill">Dynatrace</span><span class="pill">Prometheus</span><span class="pill">Splunk</span><span class="pill">SonarQube</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Credentials -->
-    <section id="education">
-      <div class="section-head">
-        <h2>Education & Credentials</h2>
-      </div>
-      <div class="timeline">
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Post Graduate Program in Artificial Intelligence & Machine Learning: Business Applications</div>
-              <div class="role-org">The University of Texas at Austin (McCombs School of Business)</div>
-            </div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Bachelor of Engineering (B.E.) in Electrical & Electronics Engineering</div>
-              <div class="role-org">Sri Siva Subramaniya Nadar (SSN) College of Engineering — Anna University, Chennai</div>
-            </div>
-            <div class="role-date">Graduated 2010</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 Senthiljegan Pandiarajan • Coraopolis, PA</span>
-      <span><a href="mailto:senthil.ssnce@gmail.com">senthil.ssnce@gmail.com</a> • (817)-501-2744</span>
-    </footer>
-  </main>
-
-  <!-- Article & Blueprint Reader Modal -->
-  <div class="modal-backdrop" id="readerModal">
-    <div class="modal">
-      <button class="close-btn" id="closeModal">ESC / Close ✕</button>
-      <div id="modalContent" class="article-body"></div>
-    </div>
-  </div>
-
-  <script>
-    // 1. TECHNICAL ARTICLES ARRAY
-    const ARTICLES = [
-      {
-        id: 1,
-        title: "Architecting Zero-Downtime Workforce Data Syncs Across Enterprise ERPs",
-        date: "Dec 2026",
-        readTime: "6 min read",
-        tag: "Enterprise Architecture",
-        summary: "Designing resilient Spring Batch and REST integration pipelines between timekeeping systems and external workforce scheduling platforms with strict NFRs.",
-        content: `
-          <div class="post-meta"><span>Dec 2026</span> • <span>6 min read</span> • <span class="tag">Enterprise Architecture</span></div>
-          <h2>Architecting Zero-Downtime Workforce Data Syncs Across Enterprise ERPs</h2>
-          <p>Synchronizing high-frequency roster and timekeeping updates across distributed operational facilities requires strict idempotency, bounded latency, and clear Anti-Corruption Layers (ACLs) between internal domain models and external SaaS vendors.</p>
-          <h3>1. Canonical Data Contracts & Schema Versioning</h3>
-          <p>Isolate upstream schema churn by mapping vendor payloads into versioned internal DTOs at the ingestion boundary.</p>
-          <pre><code>public record RosterSyncEvent(
-    String correlationId,
-    String facilityCode,
-    Instant effectiveTimestamp,
-    List&lt;ShiftAssignment&gt; assignments
-) {}</code></pre>
-          <h3>2. Backpressure & Circuit Breaking</h3>
-          <p>Partition batch payloads by facility region and enforce retry budgets with dead-letter queues so transient downstream API throttling never cascades into upstream thread-pool exhaustion.</p>
-        `
-      },
-      {
-        id: 2,
-        title: "Event-Driven Telemetry Provisioning for Connected Vehicles",
-        date: "Nov 2026",
-        readTime: "7 min read",
-        tag: "Distributed Systems",
-        summary: "Lessons from decoupling billing state transitions from asynchronous over-the-air modem activation feeds using RabbitMQ and Redis.",
-        content: `
-          <div class="post-meta"><span>Nov 2026</span> • <span>7 min read</span> • <span class="tag">Distributed Systems</span></div>
-          <h2>Event-Driven Telemetry Provisioning for Connected Vehicles</h2>
-          <p>When a customer activates a connected vehicle feature, payment capture and physical modem provisioning operate on completely different latency timelines—a vehicle may be parked in an underground garage offline for hours.</p>
-          <h3>Saga Pattern with Compensating Actions</h3>
-          <pre><code>[Subscription Service] --(PaymentAuthorized)--&gt; [RabbitMQ Exchange]
-       |                                              |
-  (State: PENDING_ACK)                      [Modem Provisioning Worker]
-       |                                              |
-  (Timeout / NACK) &lt;----(ProvisioningFailed)----------+</code></pre>
-          <p>Using Redis state caches with TTL-backed correlation keys ensures duplicate modem acknowledgments remain idempotent while triggering automated refund sagas if provisioning fails permanently.</p>
-        `
-      },
-      {
-        id: 3,
-        title: "Applying RAG & Domain Guardrails to Enterprise Runbooks",
-        date: "Oct 2026",
-        readTime: "5 min read",
-        tag: "Applied AI/ML",
-        summary: "Structuring chunking strategies, metadata filtering, and deterministic verification for internal architecture decision records (ADRs) and operational runbooks.",
-        content: `
-          <div class="post-meta"><span>Oct 2026</span> • <span>5 min read</span> • <span class="tag">Applied AI/ML</span></div>
-          <h2>Applying RAG & Domain Guardrails to Enterprise Runbooks</h2>
-          <p>General-purpose LLMs struggle with proprietary enterprise system topologies unless grounded with structured Architecture Decision Records (ADRs) and interface contracts.</p>
-          <h3>Hybrid Retrieval Strategy</h3>
-          <p>Combine dense vector embeddings with lexical BM25 keyword search so exact error codes, service identifiers, and port numbers are never diluted by semantic approximation.</p>
-        `
-      }
-    ];
-
-    // 2. REFERENCE PROJECTS ARRAY
-    const PROJECTS = [
-      {
-        id: 101,
-        title: "Resilient Workforce Sync Engine (ACL + Outbox)",
-        repoName: "workforce-sync-acl-outbox",
-        repoUrl: "https://github.com/Senthiljegan/workforce-sync-acl-outbox",
-        description: "Reference implementation isolating external workforce scheduling APIs behind an Anti-Corruption Layer with Transactional Outbox delivery.",
-        highlights: [
-          "Atomic PostgreSQL domain + outbox commits eliminating dual-write drift",
-          "Partitioned Spring Batch workers with Resilience4j circuit breakers & DLQ",
-          "Prometheus metrics for outbox lag and downstream vendor SLA latency"
-        ],
-        stack: ["Java 21", "Spring Boot 3", "Spring Batch", "Apache Kafka", "PostgreSQL"],
-        blueprint: `
-          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>workforce-sync-acl-outbox</span></div>
-          <h2>Resilient Workforce Sync Engine (ACL + Outbox)</h2>
-          <p>Direct synchronous calls between internal HR/roster systems and external workforce scheduling APIs fail under rate limits and schema changes. This blueprint isolates vendor contracts behind an Anti-Corruption Layer (ACL) and guarantees at-least-once delivery via a Transactional Outbox.</p>
-          <h3>System Topology</h3>
-          <pre><code>[Domain Service] --(ACID TX)--&gt; [Roster Table + Outbox Table]
-                                         |
-                                 (CDC / Poller)
-                                         v
-[External Vendor API] &lt;--(ACL Translator)-- [Kafka Topic + DLQ]</code></pre>
-          <h3>Key Design Decisions</h3>
-          <p>1. <strong>Composite Deduplication Keys:</strong> Every shift update carries <code>(facilityId, correlationId, version)</code> so retries never produce duplicate schedules.<br/>
-          2. <strong>Schema Isolation:</strong> External vendor JSON/XML payloads are mapped strictly at the boundary.</p>
-        `
-      },
-      {
-        id: 102,
-        title: "Connected Vehicle Feature Provisioning Saga",
-        repoName: "ota-vehicle-provisioning-saga",
-        repoUrl: "https://github.com/Senthiljegan/ota-vehicle-provisioning-saga",
-        description: "Orchestrated Saga state machine coordinating subscription billing capture with asynchronous over-the-air vehicle modem activation.",
-        highlights: [
-          "Spring State Machine managing PAYMENT_AUTHORIZED to ACTIVE lifecycles",
-          "Redis SETNX correlation locks for out-of-order modem acknowledgments",
-          "Automated refund compensation workflows on provisioning timeout"
-        ],
-        stack: ["Java", "Spring Boot", "RabbitMQ", "Redis", "Testcontainers"],
-        blueprint: `
-          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>ota-vehicle-provisioning-saga</span></div>
-          <h2>Connected Vehicle Feature Provisioning Saga</h2>
-          <p>Vehicle modems frequently remain offline in low-connectivity zones after a user purchases an upgrade. Decoupling billing from hardware provisioning prevents thread exhaustion and lost activations.</p>
-          <h3>Event Flow</h3>
-          <pre><code>[Checkout API] --&gt; [Payment Auth] --&gt; [RabbitMQ Topic] --&gt; [Modem Gateway]
-                         ^                                        |
-                         +-----(Compensating Refund on NACK)------+</code></pre>
-        `
-      },
-      {
-        id: 103,
-        title: "Hybrid RAG Assistant for Enterprise ADRs",
-        repoName: "enterprise-adr-hybrid-rag",
-        repoUrl: "https://github.com/Senthiljegan/enterprise-adr-hybrid-rag",
-        description: "Grounded retrieval service combining pgvector semantic embeddings and BM25 keyword search for Architecture Decision Records and runbooks.",
-        highlights: [
-          "Reciprocal Rank Fusion (RRF) preserving exact error codes and port IDs",
-          "Markdown-aware chunker keeping architecture tables and code fences intact",
-          "Strict citation threshold preventing ungrounded LLM responses"
-        ],
-        stack: ["Python", "FastAPI", "PostgreSQL pgvector", "BM25", "Docker"],
-        blueprint: `
-          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>enterprise-adr-hybrid-rag</span></div>
-          <h2>Hybrid RAG Assistant for Enterprise ADRs</h2>
-          <p>Vector similarity alone often misses exact technical identifiers (such as <code>ERR_DB2_911</code> or specific microservice port bindings). Combining dense vectors with lexical BM25 retrieval significantly improves Recall@5 on technical documentation.</p>
-          <h3>Retrieval Pipeline</h3>
-          <pre><code>[User Query] --&gt; +--&gt; [Dense Vector Search (pgvector)] --+
-                 |                                       |--&gt; [RRF Ranker] --&gt; [Cited Answer]
-                 +--&gt; [Lexical Search (BM25)] ----------+</code></pre>
-        `
-      },
-      {
-        id: 104,
-        title: "High-Throughput Freight & Yard Event Processor",
-        repoName: "logistics-yard-event-processor",
-        repoUrl: "https://github.com/Senthiljegan/logistics-yard-event-processor",
-        description: "Stateful Kafka Streams topology computing real-time hub dwell-time SLAs and geospatial gate telemetry aggregations.",
-        highlights: [
-          "Tumbling time-window aggregations backed by RocksDB state stores",
-          "Avro / JSON Schema validation enforced at producer boundaries",
-          "Synthetic load generator capable of 10,000 events/sec locally"
-        ],
-        stack: ["Java", "Kafka Streams", "Cassandra", "MongoDB", "Prometheus"],
-        blueprint: `
-          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>logistics-yard-event-processor</span></div>
-          <h2>High-Throughput Freight & Yard Event Processor</h2>
-          <p>Processes continuous gate scan and GPS telemetry events across distribution hubs to detect yard dwell-time bottlenecks before outbound departure SLAs are breached.</p>
-          <h3>Streaming Topology</h3>
-          <pre><code>[Gate/GPS Producers] --&gt; [Kafka Raw Topic] --&gt; [Kafka Streams Windowed Aggregator]
-                                                        |
-                                                        v
-                                           [Cassandra Materialized View]</code></pre>
-        `
-      }
-    ];
-
-    let activeTag = "All";
-    const postList = document.getElementById("postList");
-    const filterBar = document.getElementById("filterBar");
-    const projectGrid = document.getElementById("projectGrid");
-    const modal = document.getElementById("readerModal");
-    const modalContent = document.getElementById("modalContent");
-
-    function renderFilters() {
-      const tags = ["All", ...new Set(ARTICLES.map(a => a.tag))];
-      filterBar.innerHTML = tags.map(tag => `
-        <button class="filter-btn ${tag === activeTag ? 'active' : ''}" onclick="setFilter('${tag}')">${tag}</button>
-      `).join("");
-    }
-
-    function setFilter(tag) {
-      activeTag = tag;
-      renderFilters();
-      renderPosts();
-    }
-
-    function renderPosts() {
-      const filtered = activeTag === "All" ? ARTICLES : ARTICLES.filter(a => a.tag === activeTag);
-      postList.innerHTML = filtered.map(post => `
-        <article class="post-card" onclick="openPost(${post.id})">
-          <div class="post-meta">
-            <span>${post.date}</span>
-            <span>•</span>
-            <span>${post.readTime}</span>
-            <span class="tag">${post.tag}</span>
-          </div>
-          <h3>${post.title}</h3>
-          <p>${post.summary}</p>
-        </article>
-      `).join("");
-    }
-
-    function renderProjects() {
-      projectGrid.innerHTML = PROJECTS.map(proj => `
-        <div class="project-card">
-          <div>
-            <div class="project-header">
-              <h3>${proj.title}</h3>
-              <a href="${proj.repoUrl}" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
-            </div>
-            <p class="project-desc">${proj.description}</p>
-            <ul class="project-highlights">
-              ${proj.highlights.map(item => `<li>${item}</li>`).join("")}
-            </ul>
-            <div class="stack-pills">
-              ${proj.stack.map(tech => `<span class="pill">${tech}</span>`).join("")}
-            </div>
-          </div>
-          <div class="project-actions">
-            <button class="blueprint-btn" onclick="openBlueprint(${proj.id})">View Architecture Blueprint →</button>
-            <span class="section-sub">${proj.repoName}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openPost(id) {
-      const post = ARTICLES.find(a => a.id === id);
-      if (!post) return;
-      modalContent.innerHTML = post.content;
-      modal.classList.add("open");
-    }
-
-    function openBlueprint(id) {
-      const proj = PROJECTS.find(p => p.id === id);
-      if (!proj) return;
-      modalContent.innerHTML = proj.blueprint;
-      modal.classList.add("open");
-    }
-
-    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
-
-    // Dark / Light Mode Toggle
-    const themeBtn = document.getElementById("themeToggle");
-    themeBtn.onclick = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
-    };
-
-    renderFilters();
-    renderPosts();
-    renderProjects();
-  </script>
-</body>
-</html>
+      position: absolute
