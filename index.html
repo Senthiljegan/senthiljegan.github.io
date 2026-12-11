@@ -102,25 +102,10 @@
       font-size: 0.8rem;
     }
 
-    /* Hero with Portrait */
+    /* Hero */
     .hero {
-      padding: 3.5rem 0;
+      padding: 4rem 0 3.25rem;
       border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    @media (max-width: 720px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: left;
-      }
-      .avatar-wrap {
-        order: -1;
-        max-width: 180px;
-      }
     }
 
     .status-pill {
@@ -138,14 +123,14 @@
     }
 
     h1 {
-      font-size: 2.3rem;
+      font-size: 2.5rem;
       line-height: 1.18;
       letter-spacing: -0.02em;
       margin-bottom: 0.75rem;
     }
 
     .subtitle {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 500;
       color: var(--accent);
       margin-bottom: 1rem;
@@ -153,26 +138,9 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-      aspect-ratio: 3 / 4;
-      background: var(--surface);
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
+      font-size: 1.03rem;
+      max-width: 760px;
+      margin-bottom: 1.75rem;
     }
 
     .hero-actions {
@@ -295,6 +263,92 @@
 
     .post-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
     .post-card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Reference Projects Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .project-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--accent); }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-header h3 { font-size: 1.1rem; line-height: 1.35; }
+
+    .repo-link {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .repo-link:hover { border-color: var(--accent); }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-highlights {
+      margin: 0 0 1.1rem 1.15rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .project-highlights li { margin-bottom: 0.35rem; }
+
+    .project-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .blueprint-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .blueprint-btn:hover { text-decoration: underline; }
 
     /* Architecture & Career Timeline */
     .timeline { display: grid; gap: 1.25rem; }
@@ -436,7 +490,8 @@
       <a href="#" class="brand">senthil<span>.architect()</span></a>
       <nav>
         <a href="#articles">Tech Notes</a>
-        <a href="#experience">Architecture Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#stack">Tech Matrix</a>
         <a href="#education">Credentials</a>
         <button class="theme-btn" id="themeToggle">Dark Mode</button>
@@ -447,24 +502,19 @@
   <main class="container">
     <!-- Hero Section -->
     <section class="hero">
-      <div>
-        <div class="status-pill">16+ Years Enterprise IT • Solutions Architect</div>
-        <h1>Senthiljegan Pandiarajan</h1>
-        <div class="subtitle">Enterprise Solutions Architecture • Distributed Microservices • Cloud & Applied AI/ML</div>
-        <p>
-          Solutions Architect based in Coraopolis, PA, specializing in end-to-end enterprise architecture,
-          high-throughput Java/Spring Boot microservices, event-driven messaging (Kafka, RabbitMQ), and
-          legacy-to-cloud modernization across Logistics, Automotive Telematics, Rail, and Retail domains.
-        </p>
-        <div class="hero-actions">
-          <a href="#articles" class="btn btn-primary">Read Technical Articles</a>
-          <a href="mailto:senthil.ssnce@gmail.com" class="btn btn-secondary">senthil.ssnce@gmail.com</a>
-        </div>
-      </div>
-
-      <div class="avatar-wrap">
-        <!-- Place your portrait in the same folder named profile.jpeg -->
-        <img src="profile.jpeg" alt="Senthiljegan Pandiarajan - Solutions Architect" />
+      <div class="status-pill">16+ Years Enterprise IT • Solutions Architect</div>
+      <h1>Senthiljegan Pandiarajan</h1>
+      <div class="subtitle">Enterprise Solutions Architecture • Distributed Microservices • Cloud & Applied AI/ML</div>
+      <p>
+        Solutions Architect based in Coraopolis, PA, specializing in end-to-end enterprise architecture,
+        high-throughput Java/Spring Boot microservices, event-driven messaging (Kafka, RabbitMQ), and
+        legacy-to-cloud modernization across Logistics, Automotive Telematics, Rail, and Retail domains.
+      </p>
+      <div class="hero-actions">
+        <a href="#articles" class="btn btn-primary">Read Technical Articles</a>
+        <a href="#projects" class="btn btn-secondary">Reference Projects</a>
+        <a href="https://github.com/Senthiljegan" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        <a href="mailto:senthil.ssnce@gmail.com" class="btn btn-secondary">senthil.ssnce@gmail.com</a>
       </div>
     </section>
 
@@ -476,6 +526,15 @@
       </div>
       <div class="filters" id="filterBar"></div>
       <div class="post-grid" id="postList"></div>
+    </section>
+
+    <!-- Reference Architectures & Technical Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Reference Architectures & Technical Projects</h2>
+        <span class="section-sub">Sanitized Enterprise Blueprints & Code</span>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
     </section>
 
     <!-- Enterprise Architecture & Engineering Experience -->
@@ -636,7 +695,7 @@
     </footer>
   </main>
 
-  <!-- Article Reader Modal -->
+  <!-- Article & Blueprint Reader Modal -->
   <div class="modal-backdrop" id="readerModal">
     <div class="modal">
       <button class="close-btn" id="closeModal">ESC / Close ✕</button>
@@ -645,7 +704,7 @@
   </div>
 
   <script>
-    // ADD YOUR TECHNICAL POSTS HERE
+    // 1. TECHNICAL ARTICLES ARRAY
     const ARTICLES = [
       {
         id: 1,
@@ -707,9 +766,108 @@
       }
     ];
 
+    // 2. REFERENCE PROJECTS ARRAY
+    const PROJECTS = [
+      {
+        id: 101,
+        title: "Resilient Workforce Sync Engine (ACL + Outbox)",
+        repoName: "workforce-sync-acl-outbox",
+        repoUrl: "https://github.com/Senthiljegan/workforce-sync-acl-outbox",
+        description: "Reference implementation isolating external workforce scheduling APIs behind an Anti-Corruption Layer with Transactional Outbox delivery.",
+        highlights: [
+          "Atomic PostgreSQL domain + outbox commits eliminating dual-write drift",
+          "Partitioned Spring Batch workers with Resilience4j circuit breakers & DLQ",
+          "Prometheus metrics for outbox lag and downstream vendor SLA latency"
+        ],
+        stack: ["Java 21", "Spring Boot 3", "Spring Batch", "Apache Kafka", "PostgreSQL"],
+        blueprint: `
+          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>workforce-sync-acl-outbox</span></div>
+          <h2>Resilient Workforce Sync Engine (ACL + Outbox)</h2>
+          <p>Direct synchronous calls between internal HR/roster systems and external workforce scheduling APIs fail under rate limits and schema changes. This blueprint isolates vendor contracts behind an Anti-Corruption Layer (ACL) and guarantees at-least-once delivery via a Transactional Outbox.</p>
+          <h3>System Topology</h3>
+          <pre><code>[Domain Service] --(ACID TX)--&gt; [Roster Table + Outbox Table]
+                                         |
+                                 (CDC / Poller)
+                                         v
+[External Vendor API] &lt;--(ACL Translator)-- [Kafka Topic + DLQ]</code></pre>
+          <h3>Key Design Decisions</h3>
+          <p>1. <strong>Composite Deduplication Keys:</strong> Every shift update carries <code>(facilityId, correlationId, version)</code> so retries never produce duplicate schedules.<br/>
+          2. <strong>Schema Isolation:</strong> External vendor JSON/XML payloads are mapped strictly at the boundary.</p>
+        `
+      },
+      {
+        id: 102,
+        title: "Connected Vehicle Feature Provisioning Saga",
+        repoName: "ota-vehicle-provisioning-saga",
+        repoUrl: "https://github.com/Senthiljegan/ota-vehicle-provisioning-saga",
+        description: "Orchestrated Saga state machine coordinating subscription billing capture with asynchronous over-the-air vehicle modem activation.",
+        highlights: [
+          "Spring State Machine managing PAYMENT_AUTHORIZED to ACTIVE lifecycles",
+          "Redis SETNX correlation locks for out-of-order modem acknowledgments",
+          "Automated refund compensation workflows on provisioning timeout"
+        ],
+        stack: ["Java", "Spring Boot", "RabbitMQ", "Redis", "Testcontainers"],
+        blueprint: `
+          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>ota-vehicle-provisioning-saga</span></div>
+          <h2>Connected Vehicle Feature Provisioning Saga</h2>
+          <p>Vehicle modems frequently remain offline in low-connectivity zones after a user purchases an upgrade. Decoupling billing from hardware provisioning prevents thread exhaustion and lost activations.</p>
+          <h3>Event Flow</h3>
+          <pre><code>[Checkout API] --&gt; [Payment Auth] --&gt; [RabbitMQ Topic] --&gt; [Modem Gateway]
+                         ^                                        |
+                         +-----(Compensating Refund on NACK)------+</code></pre>
+        `
+      },
+      {
+        id: 103,
+        title: "Hybrid RAG Assistant for Enterprise ADRs",
+        repoName: "enterprise-adr-hybrid-rag",
+        repoUrl: "https://github.com/Senthiljegan/enterprise-adr-hybrid-rag",
+        description: "Grounded retrieval service combining pgvector semantic embeddings and BM25 keyword search for Architecture Decision Records and runbooks.",
+        highlights: [
+          "Reciprocal Rank Fusion (RRF) preserving exact error codes and port IDs",
+          "Markdown-aware chunker keeping architecture tables and code fences intact",
+          "Strict citation threshold preventing ungrounded LLM responses"
+        ],
+        stack: ["Python", "FastAPI", "PostgreSQL pgvector", "BM25", "Docker"],
+        blueprint: `
+          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>enterprise-adr-hybrid-rag</span></div>
+          <h2>Hybrid RAG Assistant for Enterprise ADRs</h2>
+          <p>Vector similarity alone often misses exact technical identifiers (such as <code>ERR_DB2_911</code> or specific microservice port bindings). Combining dense vectors with lexical BM25 retrieval significantly improves Recall@5 on technical documentation.</p>
+          <h3>Retrieval Pipeline</h3>
+          <pre><code>[User Query] --&gt; +--&gt; [Dense Vector Search (pgvector)] --+
+                 |                                       |--&gt; [RRF Ranker] --&gt; [Cited Answer]
+                 +--&gt; [Lexical Search (BM25)] ----------+</code></pre>
+        `
+      },
+      {
+        id: 104,
+        title: "High-Throughput Freight & Yard Event Processor",
+        repoName: "logistics-yard-event-processor",
+        repoUrl: "https://github.com/Senthiljegan/logistics-yard-event-processor",
+        description: "Stateful Kafka Streams topology computing real-time hub dwell-time SLAs and geospatial gate telemetry aggregations.",
+        highlights: [
+          "Tumbling time-window aggregations backed by RocksDB state stores",
+          "Avro / JSON Schema validation enforced at producer boundaries",
+          "Synthetic load generator capable of 10,000 events/sec locally"
+        ],
+        stack: ["Java", "Kafka Streams", "Cassandra", "MongoDB", "Prometheus"],
+        blueprint: `
+          <div class="post-meta"><span class="tag">Architecture Blueprint</span> • <span>logistics-yard-event-processor</span></div>
+          <h2>High-Throughput Freight & Yard Event Processor</h2>
+          <p>Processes continuous gate scan and GPS telemetry events across distribution hubs to detect yard dwell-time bottlenecks before outbound departure SLAs are breached.</p>
+          <h3>Streaming Topology</h3>
+          <pre><code>[Gate/GPS Producers] --&gt; [Kafka Raw Topic] --&gt; [Kafka Streams Windowed Aggregator]
+                                                        |
+                                                        v
+                                           [Cassandra Materialized View]</code></pre>
+        `
+      }
+    ];
+
     let activeTag = "All";
     const postList = document.getElementById("postList");
     const filterBar = document.getElementById("filterBar");
+    const projectGrid = document.getElementById("projectGrid");
     const modal = document.getElementById("readerModal");
     const modalContent = document.getElementById("modalContent");
 
@@ -742,10 +900,41 @@
       `).join("");
     }
 
+    function renderProjects() {
+      projectGrid.innerHTML = PROJECTS.map(proj => `
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3>${proj.title}</h3>
+              <a href="${proj.repoUrl}" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
+            </div>
+            <p class="project-desc">${proj.description}</p>
+            <ul class="project-highlights">
+              ${proj.highlights.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+            <div class="stack-pills">
+              ${proj.stack.map(tech => `<span class="pill">${tech}</span>`).join("")}
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="blueprint-btn" onclick="openBlueprint(${proj.id})">View Architecture Blueprint →</button>
+            <span class="section-sub">${proj.repoName}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function openPost(id) {
       const post = ARTICLES.find(a => a.id === id);
       if (!post) return;
       modalContent.innerHTML = post.content;
+      modal.classList.add("open");
+    }
+
+    function openBlueprint(id) {
+      const proj = PROJECTS.find(p => p.id === id);
+      if (!proj) return;
+      modalContent.innerHTML = proj.blueprint;
       modal.classList.add("open");
     }
 
@@ -763,6 +952,7 @@
 
     renderFilters();
     renderPosts();
+    renderProjects();
   </script>
 </body>
 </html>
